@@ -1,0 +1,461 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  /* Updated color tokens to match ECA brand colors and design brief */
+  --background: #ffffff; /* Pure white */
+  --foreground: #252525; /* Near black */
+  --card: rgba(255, 255, 255, 0.8); /* Semi-transparent white for glassmorphism */
+  --card-foreground: #252525;
+  --popover: rgba(255, 255, 255, 0.9);
+  --popover-foreground: #252525;
+  --primary: #007ac1; /* #007ac1 blue */
+  --primary-foreground: #ffffff; /* White text on blue background */
+  --secondary: #e2097e; /* Pink */
+  --secondary-foreground: #ffffff;
+  --muted: #f0f0f0; /* Light gray */
+  --muted-foreground: #737373;
+  --accent: #e2097e; /* Pink accent */
+  --accent-foreground: #ffffff;
+  --destructive: #d03a27;
+  --destructive-foreground: #ffffff;
+  --border: #d1d5db; /* Gray */
+  --input: #ffffff;
+  --ring: rgba(0, 122, 193, 0.5); /* Primary blue with opacity */
+  --chart-1: #007ac1;
+  --chart-2: #e2097e;
+  --chart-3: #f0f0f0;
+  --chart-4: #d1d5db;
+  --chart-5: #404040;
+  --radius: 1rem; /* 16px unified border radius */
+  --sidebar: #f0f0f0;
+  --sidebar-foreground: #252525;
+  --sidebar-primary: #007ac1;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #e2097e;
+  --sidebar-accent-foreground: #ffffff;
+  --sidebar-border: #d1d5db;
+  --sidebar-ring: rgba(0, 122, 193, 0.5);
+}
+
+.dark {
+  --background: #252525;
+  --foreground: #fbfbfb;
+  --card: #252525;
+  --card-foreground: #fbfbfb;
+  --popover: #252525;
+  --popover-foreground: #fbfbfb;
+  --primary: #007ac1; /* Keep the blue color */
+  --primary-foreground: #ffffff;
+  --secondary: #e2097e; /* Keep the pink color */
+  --secondary-foreground: #ffffff;
+  --muted: #454545;
+  --muted-foreground: #b5b5b5;
+  --accent: #e2097e;
+  --accent-foreground: #ffffff;
+  --destructive: #9a3c22;
+  --destructive-foreground: #a94d35;
+  --border: #454545;
+  --input: #454545;
+  --ring: #707070;
+  --chart-1: #5b4bdb;
+  --chart-2: #4ecdc4;
+  --chart-3: #f7a541;
+  --chart-4: #a552d4;
+  --chart-5: #b86b4a;
+  --sidebar: #343434;
+  --sidebar-foreground: #fbfbfb;
+  --sidebar-primary: #5b4bdb;
+  --sidebar-primary-foreground: #fbfbfb;
+  --sidebar-accent: #454545;
+  --sidebar-accent-foreground: #fbfbfb;
+  --sidebar-border: #454545;
+  --sidebar-ring: #707070;
+}
+
+
+@theme inline {
+  /* Updated font variables to use Manrope */
+  --font-sans: var(--font-manrope);
+  --font-mono: var(--font-geist-mono);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+
+  /* Added smooth scrolling for navigation */
+  html {
+    scroll-behavior: smooth;
+  }
+
+  /* Enhanced glassmorphism utility classes with better effects */
+  .glass {
+    backdrop-filter: blur(20px) saturate(180%);
+    background: rgba(255, 255, 255, 0.85);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+  }
+
+  .glass-dark {
+    backdrop-filter: blur(20px) saturate(180%);
+    background: rgba(0, 0, 0, 0.85);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+  }
+
+  /* Fixed navigation text contrast for light and dark modes */
+  .glass button,
+  .glass a {
+    color: oklch(0.145 0 0) !important; /* Dark text for light glass background */
+  }
+
+  .glass button:hover,
+  .glass a:hover {
+    color: oklch(0.5 0.15 220) !important; /* Primary blue on hover */
+  }
+
+  .dark .glass button,
+  .dark .glass a {
+    color: oklch(0.985 0 0) !important; /* Light text for dark mode */
+  }
+
+  .dark .glass button:hover,
+  .dark .glass a:hover {
+    color: oklch(0.5 0.15 220) !important; /* Primary blue on hover in dark mode */
+  }
+
+  /* Fixed glass background for dark mode */
+  .dark .glass {
+    background: rgba(20, 20, 20, 0.85);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+  }
+
+  /* Added comprehensive scroll-triggered animations */
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes slideUp {
+    from {
+      opacity: 0;
+      transform: translateY(50px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes slideInLeft {
+    from {
+      opacity: 0;
+      transform: translateX(-50px);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+
+  @keyframes slideInRight {
+    from {
+      opacity: 0;
+      transform: translateX(50px);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+
+  .animate-fade-in-up {
+    animation: fadeInUp 0.8s ease-out forwards;
+  }
+
+  .animate-fade-in {
+    animation: fadeIn 0.6s ease-out forwards;
+  }
+
+  .animate-slide-up {
+    animation: slideUp 0.8s ease-out forwards;
+  }
+
+  .animate-slide-in-left {
+    animation: slideInLeft 0.8s ease-out forwards;
+  }
+
+  .animate-slide-in-right {
+    animation: slideInRight 0.8s ease-out forwards;
+  }
+
+  /* Intersection Observer triggered animations */
+  .fade-in-section {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .fade-in-section.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .fade-out-section {
+    opacity: 1;
+    transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .fade-out-section.hidden {
+    opacity: 0.3;
+    transform: translateY(-10px);
+  }
+
+  /* Added floating animation for cards */
+  @keyframes float {
+    0%,
+    100% {
+      transform: translateY(0px);
+    }
+    50% {
+      transform: translateY(-10px);
+    }
+  }
+
+  .float-animation {
+    animation: float 6s ease-in-out infinite;
+  }
+
+  /* Improved gradient background animation with better performance */
+  @keyframes gradientShift {
+    0% {
+      background-position: 0% 50%;
+    }
+    50% {
+      background-position: 100% 50%;
+    }
+    100% {
+      background-position: 0% 50%;
+    }
+  }
+
+  .animated-gradient {
+    /* Solid color fallback first */
+    color: #007ac1;
+    background: linear-gradient(-45deg, #007ac1, #e2097e, #007ac1, #e2097e);
+    background-size: 400% 400%;
+    animation: gradientShift 15s ease infinite;
+  }
+
+  /* Only apply gradient effect if browser supports it */
+  @supports (-webkit-background-clip: text) {
+    .animated-gradient {
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+  }
+
+  /* Dark mode gradient text */
+  .dark .animated-gradient {
+    color: #007ac1;
+    background: linear-gradient(-45deg, #007ac1, #e2097e, #007ac1, #e2097e);
+    background-size: 400% 400%;
+    animation: gradientShift 15s ease infinite;
+  }
+
+  @supports (-webkit-background-clip: text) {
+    .dark .animated-gradient {
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+  }
+
+  /* Enhanced hero background with better visual appeal */
+  .hero-bg {
+    background: radial-gradient(circle at 20% 80%, rgba(0, 122, 193, 0.15) 0%, transparent 50%),
+      radial-gradient(circle at 80% 20%, rgba(226, 9, 126, 0.15) 0%, transparent 50%),
+      radial-gradient(circle at 40% 40%, rgba(0, 122, 193, 0.1) 0%, transparent 50%),
+      linear-gradient(135deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.05) 100%);
+    background-attachment: fixed;
+  }
+
+  /* Fixed testimonial animations with proper sliding */
+  @keyframes slideRight {
+    0% {
+      transform: translateX(0);
+      opacity: 1;
+    }
+    100% {
+      transform: translateX(-100%);
+      opacity: 0;
+    }
+  }
+
+  @keyframes slideLeft {
+    0% {
+      transform: translateX(0);
+      opacity: 1;
+    }
+    100% {
+      transform: translateX(100%);
+      opacity: 0;
+    }
+  }
+
+  @keyframes fadeInRight {
+    0% {
+      transform: translateX(100%);
+      opacity: 0;
+    }
+    100% {
+      transform: translateX(0);
+      opacity: 1;
+    }
+  }
+
+  @keyframes fadeInLeft {
+    0% {
+      transform: translateX(-100%);
+      opacity: 0;
+    }
+    100% {
+      transform: translateX(0);
+      opacity: 1;
+    }
+  }
+
+  .slide-right {
+    animation: slideRight 0.8s ease-in-out forwards;
+  }
+
+  .slide-left {
+    animation: slideLeft 0.8s ease-in-out forwards;
+  }
+
+  .fade-in-right {
+    animation: fadeInRight 0.8s ease-in-out forwards;
+  }
+
+  .fade-in-left {
+    animation: fadeInLeft 0.8s ease-in-out forwards;
+  }
+
+  /* Added hover effects for interactive elements */
+  .hover-lift {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .hover-lift:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+  }
+
+  /* Fixed ALL remaining purple references to use pink #e2097e */
+  .hover\\:bg-purple-50:hover,
+  .hover\\:bg-violet-50:hover {
+    background-color: rgba(226, 9, 126, 0.05) !important;
+  }
+
+  .hover\\:text-purple-600:hover,
+  .hover\\:text-violet-600:hover {
+    color: #e2097e !important;
+  }
+
+  .hover\\:border-purple-300:hover,
+  .hover\\:border-violet-300:hover {
+    border-color: rgba(226, 9, 126, 0.3) !important;
+  }
+
+  .text-purple-600,
+  .text-violet-600 {
+    color: #e2097e !important;
+  }
+
+  .bg-purple-50,
+  .bg-violet-50 {
+    background-color: rgba(226, 9, 126, 0.05) !important;
+  }
+
+  .border-purple-200,
+  .border-violet-200 {
+    border-color: rgba(226, 9, 126, 0.2) !important;
+  }
+
+  /* Enhanced scrolling background pattern with better performance */
+  .scrolling-bg {
+    background-image: radial-gradient(circle at 25% 25%, rgba(0, 122, 193, 0.08) 0%, transparent 50%),
+      radial-gradient(circle at 75% 75%, rgba(226, 9, 126, 0.08) 0%, transparent 50%),
+      radial-gradient(circle at 50% 50%, rgba(0, 122, 193, 0.05) 0%, transparent 70%);
+    background-size: 200px 200px, 150px 150px, 300px 300px;
+    animation: scrollBg 30s linear infinite;
+  }
+
+  @keyframes scrollBg {
+    0% {
+      background-position: 0 0, 50px 50px, 100px 100px;
+    }
+    100% {
+      background-position: 200px 200px, 250px 250px, 400px 400px;
+    }
+  }
+}
